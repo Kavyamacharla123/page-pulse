@@ -1,0 +1,11 @@
+com\digitalheroes\pagepulse\service\AnalyzeServiceTest.class
+com\digitalheroes\pagepulse\controller\AnalyzeControllerTest$ResponseStatusTests.class
+com\digitalheroes\pagepulse\util\UrlValidatorTest.class
+com\digitalheroes\pagepulse\util\WordCounterTest.class
+com\digitalheroes\pagepulse\controller\AnalyzeControllerTest$HappyPathTests.class
+com\digitalheroes\pagepulse\controller\AnalyzeControllerTest$ServerErrorTests.class
+com\digitalheroes\pagepulse\controller\AnalyzeControllerTest$TimeoutAndNetworkTests.class
+com\digitalheroes\pagepulse\controller\AnalyzeControllerTest.class
+com\digitalheroes\pagepulse\controller\AnalyzeControllerTest$ContentEdgeCaseTests.class
+com\digitalheroes\pagepulse\controller\AnalyzeControllerTest$InvalidUrlTests.class
+com\digitalheroes\pagepulse\service\HtmlParserServiceTest.class

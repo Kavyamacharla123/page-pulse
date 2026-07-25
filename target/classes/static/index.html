@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="description" content="Page Pulse - Instant SEO, Web Page Metadata, and Performance Analytics Engine">
+    <title>Page Pulse | Real-Time SEO &amp; Metadata Analyzer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Inline SVG icon sprite (avoids loading entire icon font library) -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
+        <symbol id="icon-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
+        <symbol id="icon-chart" viewBox="0 0 24 24"><path fill="currentColor" d="M3 13h2v8H3v-8zm4-6h2v14H7V7zm4 4h2v10h-2V11zm4-8h2v18h-2V3z"/></symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm7.93 9h-3.4a15.3 15.3 0 00-1.1-4.7A8.03 8.03 0 0119.93 11zM12 4c.9 1.6 1.6 3.4 1.9 5.3H10.1A13.1 13.1 0 0112 4zM4.07 13h3.4c.3 1.9 1 3.7 1.9 5.3A8.03 8.03 0 014.07 13zm3.4-2h-3.4a8.03 8.03 0 014.3-4.7A15.3 15.3 0 007.47 11zm1.6 2h5.86c-.3 1.9-1 3.7-1.9 5.3A13.1 13.1 0 0112 20c-.9-1.6-1.6-3.4-1.9-5.3H9.07zm7.46 0H16.5a15.3 15.3 0 011.1 4.7 8.03 8.03 0 003.3-4.7zm1.6-2a8.03 8.03 0 00-4.3-4.7c.7 1.4 1.1 3 1.1 4.7h3.2z"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+        <symbol id="icon-warning" viewBox="0 0 24 24"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></symbol>
+        <symbol id="icon-link" viewBox="0 0 24 24"><path fill="currentColor" d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24"><path fill="currentColor" d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
+        <symbol id="icon-server" viewBox="0 0 24 24"><path fill="currentColor" d="M4 6h16v4H4V6zm0 8h16v4H4v-4zm2-6a1 1 0 110 2 1 1 0 010-2zm0 8a1 1 0 110 2 1 1 0 010-2z"/></symbol>
+        <symbol id="icon-stopwatch" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 11H8v-2h4V5h2v8z"/></symbol>
+        <symbol id="icon-heading" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4v3h5.5v12h3V7H19V4H5z"/></symbol>
+        <symbol id="icon-image" viewBox="0 0 24 24"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></symbol>
+        <symbol id="icon-text" viewBox="0 0 24 24"><path fill="currentColor" d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h9V9z"/></symbol>
+        <symbol id="icon-align-left" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4h18v2H3V4zm0 5h12v2H3V9zm0 5h18v2H3v-2zm0 5h12v2H3v-2z"/></symbol>
+        <symbol id="icon-retry" viewBox="0 0 24 24"><path fill="currentColor" d="M17.65 6.35A7.96 7.96 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08a5.99 5.99 0 01-5.65 4c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+    </svg>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="app-header" id="app-header">
+        <div class="header-container">
+            <a href="/" class="brand-logo" aria-label="Page Pulse Home">
+                <span class="logo-icon-wrapper">
+                    <svg class="icon icon-logo" aria-hidden="true"><use href="#icon-bolt"></use></svg>
+                </span>
+                <span class="logo-text">Page<span class="gradient-text">Pulse</span></span>
+            </a>
+            <nav class="header-nav" aria-label="Primary navigation">
+                <span class="badge badge-glow">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Digital Heroes SDE Project
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+
+        <section class="hero-section" id="hero-section" aria-labelledby="hero-title">
+            <div class="hero-container">
+                <p class="hero-badge">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg>
+                    Next-Gen Web Analytics
+                </p>
+                <h1 class="hero-title" id="hero-title">Real-Time Web Page &amp; <span class="gradient-text">SEO Health Audit</span></h1>
+                <p class="hero-subtitle">
+                    Instantly inspect web page latency, title quality, meta descriptions, heading hierarchy, image accessibility compliance, and visible text word counts.
+                </p>
+            </div>
+        </section>
+
+        <section class="analyzer-section" id="analyzer-section" aria-labelledby="analyzer-heading">
+            <h2 id="analyzer-heading" class="visually-hidden">Page Analyzer</h2>
+            <div class="analyzer-container">
+
+                <article class="card input-card" id="input-card">
+                    <form id="analyze-form" class="analyze-form" aria-label="Web page analysis form" novalidate>
+                        <div class="input-group">
+                            <label for="url-input" class="input-label">Target Website URL</label>
+                            <div class="input-wrapper" id="input-wrapper">
+                                <svg class="icon input-icon" aria-hidden="true"><use href="#icon-globe"></use></svg>
+                                <input
+                                    type="url"
+                                    id="url-input"
+                                    name="url"
+                                    class="url-input"
+                                    placeholder="https://example.com"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="url-hint url-error"
+                                    autocomplete="url"
+                                    inputmode="url"
+                                    spellcheck="false"
+                                    maxlength="2048"
+                                />
+                                <button type="submit" id="analyze-btn" class="btn btn-primary">
+                                    <span class="btn-text">Analyze Page</span>
+                                    <svg class="icon btn-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                                </button>
+                            </div>
+                            <p id="url-hint" class="input-hint">
+                                <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-info"></use></svg>
+                                Must begin with <code>http://</code> or <code>https://</code>
+                            </p>
+                            <p id="url-error" class="input-error hidden" role="alert" aria-live="assertive"></p>
+                        </div>
+                    </form>
+                </article>
+
+                <div class="status-container" id="status-container" aria-live="polite" aria-atomic="true">
+
+                    <div class="loading-spinner-container hidden" id="loading-spinner" role="status">
+                        <div class="spinner-wrapper">
+                            <div class="spinner" aria-hidden="true"></div>
+                            <div class="spinner-pulse" aria-hidden="true"></div>
+                        </div>
+                        <p class="loading-text">Analyzing page metadata and SEO metrics&hellip;</p>
+                    </div>
+
+                    <div class="error-card hidden" id="error-card" role="alert" tabindex="-1">
+                        <span class="error-icon-wrapper" aria-hidden="true">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-warning"></use></svg>
+                        </span>
+                        <div class="error-content">
+                            <h3 class="error-title">Analysis Request Failed</h3>
+                            <p class="error-message" id="error-message">An unexpected error occurred.</p>
+                            <button type="button" id="retry-btn" class="btn btn-secondary btn-sm error-retry-btn">
+                                <svg class="icon btn-icon" aria-hidden="true"><use href="#icon-retry"></use></svg>
+                                <span class="btn-text">Try Again</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <section class="results-card hidden card" id="results-card" aria-labelledby="results-title" tabindex="-1">
+
+                    <div class="results-header">
+                        <div class="results-title-group">
+                            <h2 class="results-title" id="results-title">Analysis Report</h2>
+                            <p class="target-url-badge" id="result-target-url">
+                                <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-link"></use></svg>
+                                <span id="result-target-url-text">https://example.com</span>
+                            </p>
+                        </div>
+                        <button type="button" id="copy-btn" class="btn btn-secondary btn-sm" aria-label="Copy report summary to clipboard">
+                            <svg class="icon btn-icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                            <span class="btn-text" id="copy-btn-text" aria-live="polite">Copy Report</span>
+                        </button>
+                    </div>
+
+                    <div class="metrics-grid" id="metrics-grid">
+
+                        <article class="metric-card" id="metric-status-card" aria-labelledby="metric-status-label">
+                            <div class="metric-header">
+                                <span class="metric-icon-box status-box" id="metric-status-box" aria-hidden="true">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-server"></use></svg>
+                                </span>
+                                <span class="metric-label" id="metric-status-label">HTTP Status</span>
+                            </div>
+                            <p class="metric-value" id="metric-status-value" aria-labelledby="metric-status-label">--</p>
+                        </article>
+
+                        <article class="metric-card" id="metric-time-card" aria-labelledby="metric-time-label">
+                            <div class="metric-header">
+                                <span class="metric-icon-box time-box" aria-hidden="true">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-stopwatch"></use></svg>
+                                </span>
+                                <span class="metric-label" id="metric-time-label">Response Time</span>
+                            </div>
+                            <p class="metric-value" id="metric-time-value" aria-labelledby="metric-time-label">-- ms</p>
+                        </article>
+
+                        <article class="metric-card" id="metric-h1-card" aria-labelledby="metric-h1-label">
+                            <div class="metric-header">
+                                <span class="metric-icon-box h1-box" aria-hidden="true">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-heading"></use></svg>
+                                </span>
+                                <span class="metric-label" id="metric-h1-label">H1 Headings</span>
+                            </div>
+                            <p class="metric-value" id="metric-h1-value" aria-labelledby="metric-h1-label">--</p>
+                        </article>
+
+                        <article class="metric-card" id="metric-alt-card" aria-labelledby="metric-alt-label">
+                            <div class="metric-header">
+                                <span class="metric-icon-box alt-box" aria-hidden="true">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-image"></use></svg>
+                                </span>
+                                <span class="metric-label" id="metric-alt-label">Missing Alt Images</span>
+                            </div>
+                            <p class="metric-value" id="metric-alt-value" aria-labelledby="metric-alt-label">--</p>
+                        </article>
+
+                        <article class="metric-card" id="metric-words-card" aria-labelledby="metric-words-label">
+                            <div class="metric-header">
+                                <span class="metric-icon-box words-box" aria-hidden="true">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-text"></use></svg>
+                                </span>
+                                <span class="metric-label" id="metric-words-label">Word Count</span>
+                            </div>
+                            <p class="metric-value" id="metric-words-value" aria-labelledby="metric-words-label">--</p>
+                        </article>
+
+                    </div>
+
+                    <div class="details-summary" id="details-summary">
+                        <article class="detail-item">
+                            <div class="detail-header">
+                                <svg class="icon detail-icon" aria-hidden="true"><use href="#icon-heading"></use></svg>
+                                <h3 class="detail-label">Page Title</h3>
+                            </div>
+                            <p class="detail-value" id="detail-title">--</p>
+                        </article>
+
+                        <article class="detail-item">
+                            <div class="detail-header">
+                                <svg class="icon detail-icon" aria-hidden="true"><use href="#icon-align-left"></use></svg>
+                                <h3 class="detail-label">Meta Description</h3>
+                            </div>
+                            <p class="detail-value" id="detail-description">--</p>
+                        </article>
+                    </div>
+
+                </section>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer" id="app-footer">
+        <div class="footer-container">
+            <p class="footer-text">
+                &copy; 2026 <strong>Page Pulse</strong> &bull; Engine built for Digital Heroes SDE Internship
+            </p>
+        </div>
+    </footer>
+
+    <noscript>
+        <p class="noscript-notice">Page Pulse requires JavaScript to analyze web pages. Please enable JavaScript in your browser.</p>
+    </noscript>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
